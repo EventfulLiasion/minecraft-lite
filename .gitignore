@@ -1,6 +1,5 @@
 ﻿build/
 build-vs/
-.vscode/
 .idea/
 *.user
 *.suo

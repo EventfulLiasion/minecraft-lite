@@ -48,4 +48,6 @@ target_link_libraries(minecraft_lite PRIVATE glfw glad opengl32 windowscodecs ol
 
 if(MINGW)
     target_link_libraries(minecraft_lite PRIVATE gdi32)
+    # Keep MinGW's GCC and C++ runtimes out of the user's DLL search path.
+    target_link_options(minecraft_lite PRIVATE -static -static-libgcc -static-libstdc++)
 endif()

@@ -2,13 +2,33 @@
 
 A small C++ OpenGL/GLFW voxel terrain demo.
 
-## Build
+## Quick Start (Windows x64)
 
-```powershell
-cmake -S . -B build-vs -G "Visual Studio 17 2022" -A x64
-cmake --build build-vs --config Release
-.\build-vs\Release\minecraft_lite.exe
+1. Extract the full GitHub ZIP.
+2. In the extracted `minecraft-lite-main` folder, open PowerShell or Windows Terminal.
+3. Copy and run:
+
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\Run-MinecraftLite.ps1
+   ```
+
+The game starts from the included executable. No compiler, CMake, Ninja, Visual Studio, MSYS2, or separate runtime DLLs are needed. Keep the `assets` folder in the extracted project folder.
+
+## Build from source (optional)
+
+To edit or rebuild the source in VS Code, install [MSYS2](https://www.msys2.org/) and open **MSYS2 UCRT64**. Visual Studio is not required. GLFW and GLAD are already included.
+
+Update MSYS2 first. If it asks you to close the terminal, close it, reopen **MSYS2 UCRT64**, then run the package command:
+
+```bash
+pacman -Syu
 ```
+
+```bash
+pacman -S --needed mingw-w64-ucrt-x86_64-toolchain mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+```
+
+Open the project folder in VS Code and install the recommended **C/C++** and **CMake Tools** extensions if prompted. Choose **Terminal → Run Task → Build and run Minecraft Lite**. The task runs the bundled game by default; to rebuild from source, rename or remove `bin/minecraft_lite.exe` first. The helper detects common MSYS2 locations and prints the exact package command if a tool is missing.
 
 ## Controls
 
@@ -59,3 +79,5 @@ The game builds a small texture atlas at startup. It intentionally ignores Minec
 The world is now split into deterministic 16x16 chunks. Chunks are generated from `WORLD_SEED` plus their world-space coordinates, so flying away and returning recreates the same terrain. The game loads chunks around the player and unloads chunks that are far away. Meshes are rebuilt when the loaded chunk set changes so chunk borders stay visually connected.
 
 Mountains and caves are generated per chunk from world-space noise, so they continue across the infinite world instead of resetting inside each chunk.
+
+
